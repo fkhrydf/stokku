@@ -166,6 +166,10 @@ function openModal({ title, subtitle = '', body = '', submitText = 'Simpan', dan
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     errorBox.classList.remove('show');
+    form.querySelectorAll('.field.invalid').forEach((field) => {
+      field.classList.remove('invalid');
+      field.querySelectorAll('.error').forEach((hint) => hint.remove());
+    });
     submitBtn.disabled = true;
     const label = submitBtn.textContent;
     submitBtn.textContent = 'Menyimpan...';
