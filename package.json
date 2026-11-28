@@ -1,0 +1,28 @@
+{
+  "name": "stokku-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stokku — Inventory Management System sederhana dengan Node.js, Express, dan SQLite.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "inventory",
+    "inventaris",
+    "express",
+    "sqlite",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.1.0"
+  }
+}

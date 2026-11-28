@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stokku — Sistem Manajemen Inventaris</title>
+<meta name="description" content="Stokku membantu tim operasional mencatat stok masuk dan keluar, memantau stok minimum, dan mengelola katalog produk dalam satu dashboard yang tenang dan cepat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6b5f'/%3E%3Cpath d='M10 20.5V11.5l6 5 6-5v9' stroke='%23f4faf7' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V8l6 5 6-5v9"/></svg>
+      </span>
+      Stokku
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#alur">Cara kerja</a>
+      <a href="#angka">Hasil</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/login" class="btn btn-outline btn-sm">Masuk</a>
+      <a href="/app" class="btn btn-sm">Buka dashboard</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================================ HERO ================================ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Sistem inventaris untuk tim kecil &amp; menengah</p>
+        <h1>Stok rapi, tanpa <em>spreadsheet</em> yang berserakan.</h1>
+        <p class="hero-lead">
+          Stokku mencatat setiap barang masuk dan keluar, memberi peringatan saat stok menipis,
+          dan merangkum nilai persediaan dalam satu dashboard yang enak dibaca.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/app" class="btn">
+            Buka dashboard
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#fitur" class="btn btn-outline">Lihat fitur</a>
+        </div>
+
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Data tersimpan lokal (SQLite)</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Siap jalan dalam satu perintah</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tanpa biaya langganan</span>
+        </div>
+      </div>
+
+      <div class="preview" aria-hidden="true">
+        <div class="preview-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="preview-url">localhost:3000/app</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-side">
+            <div class="side-brand"><i></i>Stokku</div>
+            <ul>
+              <li class="active">Dashboard</li>
+              <li>Produk</li>
+              <li>Mutasi stok</li>
+              <li>Kategori</li>
+              <li>Supplier</li>
+            </ul>
+          </div>
+          <div class="preview-main">
+            <div class="mini-head"><b>Ringkasan hari ini</b><span>28 Nov 2026</span></div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span>Total produk</span><b>16</b></div>
+              <div class="mini-stat"><span>Nilai stok</span><b>Rp 148 jt</b></div>
+              <div class="mini-stat"><span>Stok menipis</span><b class="up">4</b></div>
+            </div>
+            <div class="mini-chart">
+              <i style="height:34%"></i><i style="height:52%"></i><i style="height:41%"></i>
+              <i class="hi" style="height:72%"></i><i style="height:58%"></i>
+              <i class="hi" style="height:88%"></i><i style="height:47%"></i>
+            </div>
+            <div class="mini-rows">
+              <div class="mini-row"><b>Monitor LG 24"</b><span>Stok 3</span><span class="tag-mini warn">Menipis</span></div>
+              <div class="mini-row"><b>Kertas HVS A4</b><span>Stok 46</span><span class="tag-mini">Aman</span></div>
+              <div class="mini-row"><b>Map Plastik Folio</b><span>Stok 0</span><span class="tag-mini warn">Habis</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="container strip-inner">
+      <span>Retail &amp; toko</span>
+      <span>Gudang kecil</span>
+      <span>Kantor &amp; operasional</span>
+      <span>Klinik &amp; apotek</span>
+      <span>Produksi rumahan</span>
+    </div>
+  </div>
+
+  <!-- =============================== FITUR ================================ -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Fitur inti</span>
+          <h2>Semua yang dibutuhkan untuk mengurus stok.</h2>
+        </div>
+        <p>
+          Tidak ada menu yang membingungkan. Stokku fokus pada empat pekerjaan harian:
+          mencatat barang, memantau jumlah, mengatur pemasok, dan membaca laporan.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+          </div>
+          <h3>Katalog produk terstruktur</h3>
+          <p>SKU, kategori, satuan, harga jual dan beli, lokasi rak, serta stok minimum per barang.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <h3>Mutasi masuk &amp; keluar</h3>
+          <p>Setiap perubahan stok tercatat dengan jumlah, catatan, nomor referensi, dan pencatatnya.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          </div>
+          <h3>Peringatan stok menipis</h3>
+          <p>Barang yang menyentuh batas minimum langsung ditandai di dashboard dan daftar produk.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 4-6"/></svg>
+          </div>
+          <h3>Ringkasan visual</h3>
+          <p>Nilai persediaan, arus barang tujuh hari terakhir, dan aktivitas terbaru dalam satu layar.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h12"/></svg>
+          </div>
+          <h3>Data pemasok</h3>
+          <p>Simpan kontak pemasok dan hubungkan ke produk, supaya pengadaan tidak perlu cari-cari.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          </div>
+          <h3>Ekspor CSV</h3>
+          <p>Unduh katalog lengkap untuk diolah di Excel, dilampirkan ke laporan, atau diarsipkan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CARA KERJA ============================= -->
+  <section class="section alt" id="alur">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Alur kerja</span>
+          <h2>Tiga langkah, lalu selesai.</h2>
+        </div>
+        <p>Stokku tidak meminta proses baru. Ia hanya merapikan kebiasaan yang sudah tim Anda jalankan.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Daftarkan produk</h3>
+          <p>Isi SKU, nama, kategori, satuan, harga, dan batas stok minimum. Stok awal otomatis tercatat sebagai mutasi masuk.</p>
+        </div>
+        <div class="step">
+          <h3>Catat setiap pergerakan</h3>
+          <p>Barang datang atau keluar? Catat dari halaman mutasi. Stok langsung berubah dan riwayatnya tersimpan.</p>
+        </div>
+        <div class="step">
+          <h3>Pantau dari dashboard</h3>
+          <p>Lihat nilai persediaan, barang yang perlu dibeli ulang, dan aktivitas hari ini sebelum memutuskan pemesanan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ANGKA =============================== -->
+  <section class="section" id="angka">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Ringkas</span>
+          <h2>Dibangun sederhana, siap dipakai.</h2>
+        </div>
+        <p>Satu proses Node.js, satu berkas database, tanpa layanan pihak ketiga. Mudah dijalankan di laptop maupun server kecil.</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><b>4</b><span>Modul utama: dashboard, produk, mutasi, master data</span></div>
+        <div class="metric"><b>0</b><span>Biaya langganan dan tanpa dependensi front-end</span></div>
+        <div class="metric"><b>1</b><span>Berkas SQLite untuk seluruh data inventaris</span></div>
+        <div class="metric"><b>7 hari</b><span>Jendela ringkasan arus barang di dashboard</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= FAQ ================================ -->
+  <section class="section alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Pertanyaan umum</span>
+          <h2>Hal yang sering ditanyakan.</h2>
+        </div>
+        <p>Belum menemukan jawabannya? Semua detail teknis tersedia di README repositori.</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>Apakah data saya tersimpan di cloud?</summary>
+          <p>Tidak. Seluruh data disimpan pada berkas SQLite di folder <code>data/</code> dalam proyek ini. Anda memegang kendali penuh dan dapat mencadangkannya dengan menyalin berkas tersebut.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara mulai memakai Stokku?</summary>
+          <p>Jalankan <code>npm install</code> lalu <code>npm start</code>, buka <code>http://127.0.0.1:3000</code>, dan masuk memakai akun awal yang tercantum di halaman masuk. Ganti kata sandi melalui variabel lingkungan saat pertama kali dijalankan.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa mencatat stok opname?</summary>
+          <p>Bisa. Gunakan tipe mutasi <em>Penyesuaian</em> untuk menetapkan jumlah stok fisik terbaru. Selisihnya otomatis tercatat sebagai riwayat penyesuaian.</p>
+        </details>
+        <details>
+          <summary>Bagaimana kalau barang dihapus?</summary>
+          <p>Penghapusan bersifat lunak: produk disembunyikan dari katalog, tetapi riwayat mutasinya tetap tersimpan agar laporan lama tidak rusak.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= CTA ================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Mulai rapikan stok hari ini.</h2>
+          <p>Masuk ke dashboard untuk mencoba data contoh yang sudah disiapkan — tanpa registrasi, tanpa konfigurasi tambahan.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="/app" class="btn">Buka dashboard</a>
+          <a href="/login" class="btn btn-outline">Masuk sebagai admin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Stokku. Dibuat dengan Node.js, Express, dan SQLite.</span>
+    <nav class="footer-links" aria-label="Navigasi footer">
+      <a href="#fitur">Fitur</a>
+      <a href="#alur">Cara kerja</a>
+      <a href="/login">Masuk</a>
+      <a href="/app">Dashboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/landing.js" defer></script>
+</body>
+</html>

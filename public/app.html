@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Stokku</title>
+<meta name="description" content="Dashboard Stokku: pantau nilai persediaan, stok menipis, mutasi barang, produk, kategori, dan pemasok.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6b5f'/%3E%3Cpath d='M10 20.5V11.5l6 5 6-5v9' stroke='%23f4faf7' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <!-- =============================== SIDEBAR =============================== -->
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V8l6 5 6-5v9"/></svg>
+      </span>
+      Stokku
+    </a>
+
+    <p class="nav-group-label">Operasional</p>
+    <nav class="side-nav" aria-label="Menu utama">
+      <a class="side-link" href="#/dashboard" data-route="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/></svg>
+        Dashboard
+      </a>
+      <a class="side-link" href="#/produk" data-route="produk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        Produk
+      </a>
+      <a class="side-link" href="#/mutasi" data-route="mutasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13"/><path d="m3.5 13.5 3.5 4 3.5-4"/><path d="M17 20V7"/><path d="m13.5 10.5 3.5-4 3.5 4"/></svg>
+        Mutasi stok
+      </a>
+    </nav>
+
+    <p class="nav-group-label">Master data</p>
+    <nav class="side-nav" aria-label="Menu master data">
+      <a class="side-link" href="#/kategori" data-route="kategori">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Kategori
+      </a>
+      <a class="side-link" href="#/supplier" data-route="supplier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l6-4 6 4v11"/><path d="M15 12h4a2 2 0 0 1 2 2v6"/><path d="M3 20h18"/><path d="M7 13h2M7 17h2"/></svg>
+        Supplier
+      </a>
+    </nav>
+
+    <div class="side-footer">
+      <div class="user-chip">
+        <span class="avatar" id="userAvatar">S</span>
+        <div class="meta">
+          <b id="userName">Memuat...</b>
+          <span id="userRole">—</span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================================ MAIN ================================ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p class="page-sub" id="pageSub">Ringkasan persediaan</p>
+      </div>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </header>
+
+    <main class="content" id="view" aria-live="polite">
+      <div class="loader"><div class="spinner"></div>Memuat dashboard...</div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
